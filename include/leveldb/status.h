@@ -93,8 +93,9 @@ class LEVELDB_EXPORT Status {
   static const char* CopyState(const char* s);
 
   // OK status has a null state_.  Otherwise, state_ is a new[] array
+  // 实际上state_的产度为 (4 + 1 + n)
   // of the following form:
-  //    state_[0..3] == length of message
+  //    state_[0..3] == length of message  4字节长度, 使用uint32_t
   //    state_[4]    == code
   //    state_[5..]  == message
   const char* state_;
