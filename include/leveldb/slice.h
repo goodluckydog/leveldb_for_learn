@@ -24,6 +24,7 @@
 
 namespace leveldb {
 
+// slice是一种包含字节长度与指针(指定一个外部字节数组: const char*)的简单数据结构
 class LEVELDB_EXPORT Slice {
  public:
   // Create an empty slice.
@@ -39,6 +40,7 @@ class LEVELDB_EXPORT Slice {
   Slice(const char* s) : data_(s), size_(strlen(s)) {}
 
   // Intentionally copyable.
+  // 使用默认复制构造函数和赋值运算符, 浅拷贝
   Slice(const Slice&) = default;
   Slice& operator=(const Slice&) = default;
 
