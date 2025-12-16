@@ -17,6 +17,9 @@ namespace leveldb {
 
 Comparator::~Comparator() = default;
 
+// 匿名命名空间，常用来代替static关键字，实现更灵活的内部链接
+// 由于匿名命名空间中的内容仅在当前文件中能够访问，为了后续其他文件能够使用其中定义的方法
+// 在最后使用const Comparator* BytewiseComparator()提供了一个可以访问的接口
 namespace {
 class BytewiseComparatorImpl : public Comparator {
  public:
@@ -30,7 +33,7 @@ class BytewiseComparatorImpl : public Comparator {
 
   void FindShortestSeparator(std::string* start,
                              const Slice& limit) const override {
-    // Find length of common prefix
+    // 寻找公共前缀
     size_t min_length = std::min(start->size(), limit.size());
     size_t diff_index = 0;
     while ((diff_index < min_length) &&
@@ -38,6 +41,8 @@ class BytewiseComparatorImpl : public Comparator {
       diff_index++;
     }
 
+    // 尝试修改以压缩slice长度
+    // todo: 这个地方的压缩逻辑是两两相关的, 会不会压缩后导致被压缩的一方与其他的比较关系发生变化?
     if (diff_index >= min_length) {
       // Do not shorten if one string is a prefix of the other
     } else {
@@ -51,6 +56,7 @@ class BytewiseComparatorImpl : public Comparator {
     }
   }
 
+  // 改变逻辑同上
   void FindShortSuccessor(std::string* key) const override {
     // Find first character that can be incremented
     size_t n = key->size();
